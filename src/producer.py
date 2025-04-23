@@ -7,7 +7,9 @@ from sqlalchemy import create_engine, text
 import report_pb2
 
 if __name__ == "__main__":
-    broker = "p7-kafka"
+    project = os.environ["PROJECT"]
+
+    broker = f"{project}-kafka"
     admin = KafkaAdminClient(bootstrap_servers=[broker])
     
     try:
@@ -20,8 +22,6 @@ if __name__ == "__main__":
         NewTopic("temperatures", replication_factor=1, num_partitions=4)
     ])
 
-    
-    project = os.environ["PROJECT"]
     mysql_host = f"{project}-mysql-1"
 
     engine = create_engine(f"mysql+mysqlconnector://root:abc@{mysql_host}:3306/CS544")
